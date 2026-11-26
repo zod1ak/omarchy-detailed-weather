@@ -92,7 +92,7 @@ BarWidget {
     hasVisualContent: true
     fixedWidth: root.vertical ? -1 : weatherContent.implicitWidth + Style.space(12)
     fixedHeight: root.vertical ? weatherContent.implicitHeight + Style.space(8) : -1
-    tooltipText: "Weather — click forecast, middle refresh, right notify"
+    tooltipText: "Погода — клик: прогноз, средняя кнопка: обновить, правая: уведомление"
 
     onPressed: function(b) {
       if (b === Qt.RightButton) {

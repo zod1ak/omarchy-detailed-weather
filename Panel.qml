@@ -1556,7 +1556,7 @@ KeyboardPanel {
           visible: root.mainView === "forecast"
           anchors.left: parent.left
           anchors.verticalCenter: parent.verticalCenter
-          text: "Open radar"
+          text: "Открыть радар"
           fontFamily: root.bar.fontFamily
           foreground: root.bar.foreground
           onClicked: root.openRadarInBrowser()
@@ -1575,7 +1575,7 @@ KeyboardPanel {
             id: doneLabel
             textFormat: Text.PlainText
             anchors.centerIn: parent
-            text: "Done"
+            text: "Готово"
             color: root.bar.foreground
             font.family: root.bar.fontFamily
             font.pixelSize: Style.font.body
@@ -1597,7 +1597,7 @@ KeyboardPanel {
           visible: root.mainView === "forecast"
           anchors.right: parent.right
           anchors.verticalCenter: parent.verticalCenter
-          text: "Settings"
+          text: "Настройки"
           fontFamily: root.bar.fontFamily
           foreground: root.bar.foreground
           onClicked: root.showSettings()
@@ -1634,7 +1634,7 @@ KeyboardPanel {
               width: parent.width - hideStockBtn.implicitWidth - Style.space(8)
               textFormat: Text.PlainText
               wrapMode: Text.WordWrap
-              text: "Stock weather is still in the bar."
+              text: "Штатная погода всё ещё в панели."
               color: root.dimText
               font.family: root.bar.fontFamily
               font.pixelSize: Style.font.bodySmall
@@ -1643,10 +1643,10 @@ KeyboardPanel {
 
             Button {
               id: hideStockBtn
-              text: "Hide stock pill"
+              text: "Скрыть штатную погоду"
               fontFamily: root.bar.fontFamily
               foreground: root.bar.foreground
-              tooltipText: "Disable omarchy.weather so only this pill remains"
+              tooltipText: "Отключить omarchy.weather, чтобы осталась только эта"
               onClicked: root.hideStockWeather()
             }
           }
@@ -1736,7 +1736,7 @@ KeyboardPanel {
                   HoverHandler { id: pinHover; cursorShape: Qt.PointingHandCursor }
                   PanelToolTip {
                     visible: pinHover.hovered
-                    text: root.peeking ? "Search another city" : "Change saved home location"
+                    text: root.peeking ? "Найти другой город" : "Изменить домашний город"
                     fontFamily: root.bar.fontFamily
                   }
 
@@ -1776,7 +1776,7 @@ KeyboardPanel {
                   HoverHandler { id: peekHover; cursorShape: Qt.PointingHandCursor }
                   PanelToolTip {
                     visible: peekHover.hovered
-                    text: "Peek at another city without saving"
+                    text: "Взглянуть на погоду другого города, не сохраняя её"
                     fontFamily: root.bar.fontFamily
                   }
                 }
@@ -1785,7 +1785,7 @@ KeyboardPanel {
               Text {
                 textFormat: Text.PlainText
                 visible: root.peeking && !root.editingLocation
-                text: "Back to " + root.homeName
+                text: "Назад к " + root.homeName
                 color: root.bar.foreground
                 font.family: root.bar.fontFamily
                 font.pixelSize: Style.font.bodySmall
@@ -1793,7 +1793,7 @@ KeyboardPanel {
                 HoverHandler { id: backHover; cursorShape: Qt.PointingHandCursor }
                 PanelToolTip {
                   visible: backHover.hovered
-                  text: "Return to saved home"
+                  text: "Вернуться к сохранённому городу"
                   fontFamily: root.bar.fontFamily
                 }
               }
@@ -1806,7 +1806,7 @@ KeyboardPanel {
                   id: locationField
                   width: Style.space(190)
                   enabled: !root.savingLocation
-                  placeholderText: root.locationEditMode === "peek" ? "Peek another city" : "Search city"
+                  placeholderText: root.locationEditMode === "peek" ? "Другой город" : "Поиск города"
                   foreground: root.bar.foreground
                   font.family: root.bar.fontFamily
 
@@ -1896,7 +1896,7 @@ KeyboardPanel {
                   spacing: Style.space(5)
                   Text {
                     textFormat: Text.PlainText
-                    text: "FEELS"
+                    text: "ОЩУЩАЕТСЯ"
                     color: root.dimText
                     font.family: root.bar.fontFamily
                     font.pixelSize: Style.font.bodySmall
@@ -1915,7 +1915,7 @@ KeyboardPanel {
                   spacing: Style.space(5)
                   Text {
                     textFormat: Text.PlainText
-                    text: "WIND"
+                    text: "ВЕТЕР"
                     color: root.dimText
                     font.family: root.bar.fontFamily
                     font.pixelSize: Style.font.bodySmall
@@ -1934,7 +1934,7 @@ KeyboardPanel {
                   spacing: Style.space(5)
                   Text {
                     textFormat: Text.PlainText
-                    text: "PRECIP"
+                    text: "ОСАДКИ"
                     color: root.dimText
                     font.family: root.bar.fontFamily
                     font.pixelSize: Style.font.bodySmall
@@ -2021,7 +2021,7 @@ KeyboardPanel {
             Text {
               textFormat: Text.PlainText
               anchors.verticalCenter: parent.verticalCenter
-              text: root.weatherUnavailable ? "Couldn't reach the weather service — will retry." : "Fetching forecast…"
+              text: root.weatherUnavailable ? "Не удалось связаться с сервисом погоды — повторю попытку." : "Загружаю прогноз…"
               color: root.dimText
               font.family: root.bar.fontFamily
               font.pixelSize: Style.font.bodySmall
@@ -2045,7 +2045,7 @@ KeyboardPanel {
 
               PanelSectionHeader {
                 id: carouselHeader
-                text: "FORECAST ORBIT"
+                text: "ОРБИТА ПРОГНОЗА"
                 foreground: root.bar.foreground
                 fontFamily: root.bar.fontFamily
               }
@@ -2054,7 +2054,7 @@ KeyboardPanel {
                 textFormat: Text.PlainText
                 anchors.right: parent.right
                 anchors.verticalCenter: parent.verticalCenter
-                text: "DRAG  ·  SCROLL  ·  ← →"
+                text: "ТЯНИ  ·  КРУТИ  ·  ← →"
                 color: root.dimText
                 font.family: root.bar.fontFamily
                 font.pixelSize: Style.font.caption
@@ -2385,7 +2385,7 @@ KeyboardPanel {
                         textFormat: Text.PlainText
                         width: parent.width
                         horizontalAlignment: Text.AlignHCenter
-                        text: orbitCard.modelData.isToday ? "TODAY" : root.dayAbbr(orbitCard.modelData.date).toUpperCase()
+                        text: orbitCard.modelData.isToday ? "СЕГОДНЯ" : root.dayAbbr(orbitCard.modelData.date).toUpperCase()
                         color: orbitCard.selected ? root.bar.foreground : root.dimText
                         font.family: root.bar.fontFamily
                         font.pixelSize: Style.font.caption
@@ -2526,7 +2526,7 @@ KeyboardPanel {
               Repeater {
                 model: root.carouselDay ? [
                   {
-                    label: "RAIN",
+                    label: "ДОЖДЬ",
                     value: root.carouselDay.precipProb !== "" && isFinite(Number(root.carouselDay.precipProb))
                       ? root.carouselDay.precipProb + "%"
                       : "—",
@@ -2536,8 +2536,8 @@ KeyboardPanel {
                       : -1
                   },
                   { label: "UV", value: root.carouselUv ? root.carouselUv.label : "—", kind: "text", level: -1 },
-                  { label: "SUNRISE", value: root.carouselDay.sunrise ? Model.formatClock(root.carouselDay.sunrise, root.use12Hour) : "—", kind: "text", level: -1 },
-                  { label: "SUNSET", value: root.carouselDay.sunset ? Model.formatClock(root.carouselDay.sunset, root.use12Hour) : "—", kind: "text", level: -1 }
+                  { label: "ВОСХОД", value: root.carouselDay.sunrise ? Model.formatClock(root.carouselDay.sunrise, root.use12Hour) : "—", kind: "text", level: -1 },
+                  { label: "ЗАХОД", value: root.carouselDay.sunset ? Model.formatClock(root.carouselDay.sunset, root.use12Hour) : "—", kind: "text", level: -1 }
                 ] : []
 
                 Rectangle {
@@ -2737,7 +2737,7 @@ KeyboardPanel {
 
               PanelSectionHeader {
                 id: hourHeader
-                text: "TODAY"
+                text: "СЕГОДНЯ"
                 foreground: root.bar.foreground
                 fontFamily: root.bar.fontFamily
               }
@@ -2760,7 +2760,7 @@ KeyboardPanel {
                 Text {
                   textFormat: Text.PlainText
                   anchors.verticalCenter: parent.verticalCenter
-                  text: "Day MAX " + root.hourlyMax + (root.forecastFetchedAt !== "" ? " · as of " + root.forecastFetchedAt : "")
+                  text: "Макс. днём " + root.hourlyMax + (root.forecastFetchedAt !== "" ? " · данные на " + root.forecastFetchedAt : "")
                   color: root.dimText
                   font.family: root.bar.fontFamily
                   font.pixelSize: Style.font.caption
@@ -2819,7 +2819,7 @@ KeyboardPanel {
                       Text {
                         textFormat: Text.PlainText
                         anchors.horizontalCenter: parent.horizontalCenter
-                        text: index === 0 ? "NOW" : Model.formatClock(modelData.time, root.use12Hour, true)
+                        text: index === 0 ? "СЕЙЧАС" : Model.formatClock(modelData.time, root.use12Hour, true)
                         color: index === 0 ? root.bar.foreground : root.dimText
                         font.family: root.bar.fontFamily
                         font.pixelSize: Style.font.caption
@@ -2870,7 +2870,7 @@ KeyboardPanel {
             spacing: Style.space(8)
 
             PanelSectionHeader {
-              text: "METRICS"
+              text: "ПОКАЗАТЕЛИ"
               foreground: root.bar.foreground
               fontFamily: root.bar.fontFamily
             }
@@ -2888,7 +2888,7 @@ KeyboardPanel {
                 height: root.metricCellHeight
                 foreground: root.bar.foreground
                 fontFamily: root.bar.fontFamily
-                label: "Wind"
+                label: "Ветер"
                 value: root.reportWindSpeed !== "" ? root.reportWindSpeed : "—"
                 unit: root.reportWindSpeed !== "" ? root.reportWindUnit : ""
                 desc: root.reportWindDirName
@@ -2900,7 +2900,7 @@ KeyboardPanel {
                 height: root.metricCellHeight
                 foreground: root.bar.foreground
                 fontFamily: root.bar.fontFamily
-                label: "Humidity"
+                label: "Влажность"
                 value: root.openMeteoCurrent ? Model.humidityLabel(root.openMeteoCurrent.humidity) : "—"
                 unit: ""
                 desc: root.openMeteoCurrent && root.openMeteoCurrent.humidity !== "" ? (root.openMeteoCurrent.humidity + "%") : ""
@@ -2919,7 +2919,7 @@ KeyboardPanel {
                 height: root.metricCellHeight
                 foreground: root.bar.foreground
                 fontFamily: root.bar.fontFamily
-                label: "Pressure"
+                label: "Давление"
                 value: root.openMeteoCurrent ? Model.pressureLabel(root.openMeteoCurrent.pressureMb) : "—"
                 unit: ""
                 desc: root.openMeteoCurrent && root.openMeteoCurrent.pressureMb !== "" ? (root.openMeteoCurrent.pressureMb + " hPa") : ""
@@ -2974,7 +2974,7 @@ KeyboardPanel {
                       Text {
                         textFormat: Text.PlainText
                         Layout.fillWidth: true
-                        text: "Air Quality"
+                        text: "Качество воздуха"
                         color: root.bar.foreground
                         font.family: root.bar.fontFamily
                         font.pixelSize: Style.font.bodySmall
@@ -3042,7 +3042,7 @@ KeyboardPanel {
                       Text {
                         textFormat: Text.PlainText
                         Layout.fillWidth: true
-                        text: "Sun"
+                        text: "Солнце"
                         color: root.bar.foreground
                         font.family: root.bar.fontFamily
                         font.pixelSize: Style.font.bodySmall
@@ -3051,7 +3051,7 @@ KeyboardPanel {
                       Text {
                         textFormat: Text.PlainText
                         Layout.fillWidth: true
-                        text: "Rise " + root.reportSunrise
+                        text: "Восход " + root.reportSunrise
                         color: root.dimText
                         font.family: root.bar.fontFamily
                         font.pixelSize: Style.font.caption
@@ -3060,7 +3060,7 @@ KeyboardPanel {
                       Text {
                         textFormat: Text.PlainText
                         Layout.fillWidth: true
-                        text: "Set " + root.reportSunset
+                        text: "Закат " + root.reportSunset
                         color: root.dimText
                         font.family: root.bar.fontFamily
                         font.pixelSize: Style.font.caption
@@ -3105,7 +3105,7 @@ KeyboardPanel {
             spacing: Style.space(16)
 
             PanelSectionHeader {
-              text: "RADAR WEBSITE"
+              text: "САЙТ РАДАРА"
               foreground: root.bar.foreground
               fontFamily: root.bar.fontFamily
             }
@@ -3154,7 +3154,7 @@ KeyboardPanel {
               TextField {
                 id: customRadarField
                 width: parent.width - saveRadarBtn.implicitWidth - Style.space(8)
-                placeholderText: "https://…  {lat} {lon} optional"
+                placeholderText: "https://…  {lat} {lon} — по желанию"
                 text: root.radarCustomUrl
                 foreground: root.bar.foreground
                 font.family: root.bar.fontFamily
@@ -3164,10 +3164,10 @@ KeyboardPanel {
 
               Button {
                 id: saveRadarBtn
-                text: "Save"
+                text: "Сохранить"
                 fontFamily: root.bar.fontFamily
                 foreground: root.bar.foreground
-                tooltipText: "Save this https radar URL"
+                tooltipText: "Сохранить этот https-адрес радара"
                 onClicked: root.persistSetting("radarUrl", customRadarField.text)
               }
             }
@@ -3176,14 +3176,14 @@ KeyboardPanel {
               textFormat: Text.PlainText
               width: parent.width
               wrapMode: Text.WordWrap
-              text: "Open radar on the forecast uses this site. Custom URLs must be https."
+              text: "Кнопка радара на прогнозе открывает этот сайт. Свои адреса — только https."
               color: root.dimText
               font.family: root.bar.fontFamily
               font.pixelSize: Style.font.bodySmall
             }
 
             PanelSectionHeader {
-              text: "BAR"
+              text: "ПАНЕЛЬ"
               foreground: root.bar.foreground
               fontFamily: root.bar.fontFamily
             }
@@ -3196,7 +3196,7 @@ KeyboardPanel {
                 textFormat: Text.PlainText
                 anchors.left: parent.left
                 anchors.verticalCenter: parent.verticalCenter
-                text: "Show temperature"
+                text: "Показывать температуру"
                 color: root.bar.foreground
                 font.family: root.bar.fontFamily
                 font.pixelSize: Style.font.body
@@ -3215,14 +3215,14 @@ KeyboardPanel {
               textFormat: Text.PlainText
               width: parent.width
               wrapMode: Text.WordWrap
-              text: "Puts the current temperature next to the bar glyph, at the clock type size. Off keeps the glyph-only pill."
+              text: "Показывает текущую температуру рядом со значком в панели, размером как часы. Выкл — только значок."
               color: root.dimText
               font.family: root.bar.fontFamily
               font.pixelSize: Style.font.bodySmall
             }
 
             PanelSectionHeader {
-              text: "CLOCK"
+              text: "ЧАСЫ"
               foreground: root.bar.foreground
               fontFamily: root.bar.fontFamily
             }
@@ -3266,7 +3266,7 @@ KeyboardPanel {
             }
 
             PanelSectionHeader {
-              text: "UNITS"
+              text: "ЕДИНИЦЫ"
               foreground: root.bar.foreground
               fontFamily: root.bar.fontFamily
             }
@@ -3276,7 +3276,7 @@ KeyboardPanel {
 
               Repeater {
                 model: [
-                  { id: "auto", label: "Auto" },
+                  { id: "auto", label: "Авто" },
                   { id: "metric", label: "°C" },
                   { id: "imperial", label: "°F" }
                 ]
@@ -3311,7 +3311,7 @@ KeyboardPanel {
             }
 
             PanelSectionHeader {
-              text: "FORECAST"
+              text: "ПРОГНОЗ"
               foreground: root.bar.foreground
               fontFamily: root.bar.fontFamily
             }
@@ -3324,7 +3324,7 @@ KeyboardPanel {
                 textFormat: Text.PlainText
                 anchors.left: parent.left
                 anchors.verticalCenter: parent.verticalCenter
-                text: "Orbital forecast"
+                text: "Орбитальный прогноз"
                 color: root.bar.foreground
                 font.family: root.bar.fontFamily
                 font.pixelSize: Style.font.body
@@ -3343,7 +3343,7 @@ KeyboardPanel {
               textFormat: Text.PlainText
               width: parent.width
               wrapMode: Text.WordWrap
-              text: "Replaces the compact ten-day strip with a mouse-spinnable orbit. Off keeps the original layout."
+              text: "Заменяет компактную десятидневную ленту орбитой, вращаемой мышью. Выкл — исходный вид."
               color: root.dimText
               font.family: root.bar.fontFamily
               font.pixelSize: Style.font.bodySmall
@@ -3361,7 +3361,7 @@ KeyboardPanel {
 
                 Text {
                   textFormat: Text.PlainText
-                  text: "Auto-spin"
+                  text: "Автовращение"
                   color: root.bar.foreground
                   font.family: root.bar.fontFamily
                   font.pixelSize: Style.font.body
@@ -3369,7 +3369,7 @@ KeyboardPanel {
 
                 Text {
                   textFormat: Text.PlainText
-                  text: "Advance after 6.5 seconds idle; pauses under the pointer"
+                  text: "Смена через 6,5 сек простоя; пауза под курсором"
                   color: root.dimText
                   font.family: root.bar.fontFamily
                   font.pixelSize: Style.font.caption
@@ -3386,7 +3386,7 @@ KeyboardPanel {
             }
 
             PanelSectionHeader {
-              text: "ALERTS"
+              text: "ПРЕДУПРЕЖДЕНИЯ"
               foreground: root.bar.foreground
               fontFamily: root.bar.fontFamily
             }
@@ -3399,7 +3399,7 @@ KeyboardPanel {
                 textFormat: Text.PlainText
                 anchors.left: parent.left
                 anchors.verticalCenter: parent.verticalCenter
-                text: "Storm alerts"
+                text: "Штормовые предупреждения"
                 color: root.bar.foreground
                 font.family: root.bar.fontFamily
                 font.pixelSize: Style.font.body
@@ -3418,7 +3418,7 @@ KeyboardPanel {
               textFormat: Text.PlainText
               width: parent.width
               wrapMode: Text.WordWrap
-              text: "Home location is the pin on the forecast. Threshold and radius stay in the widget form."
+              text: "Домашний город — точка отсчёта прогноза. Порог и радиус настраиваются в форме виджета."
               color: root.dimText
               font.family: root.bar.fontFamily
               font.pixelSize: Style.font.bodySmall

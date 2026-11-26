@@ -266,23 +266,23 @@ function windDirectionLabel(deg) {
 function uvInfo(uv) {
   var u = Number(uv)
   if (!isFinite(u) || u < 0) return null
-  if (u <= 2) return { label: "Low", level: 0 }
-  if (u <= 5) return { label: "Moderate", level: 1 }
-  if (u <= 7) return { label: "High", level: 2 }
-  if (u <= 10) return { label: "Very High", level: 3 }
-  return { label: "Extreme", level: 4 }
+  if (u <= 2) return { label: "Низкий", level: 0 }
+  if (u <= 5) return { label: "Умеренный", level: 1 }
+  if (u <= 7) return { label: "Высокий", level: 2 }
+  if (u <= 10) return { label: "Очень высокий", level: 3 }
+  return { label: "Экстремальный", level: 4 }
 }
 
 // US AQI bucket: { label, level }. Level drives the badge color in the panel.
 function aqiInfo(aqi) {
   var a = Number(aqi)
   if (!isFinite(a)) return null
-  if (a <= 50) return { label: "Good", level: 0 }
-  if (a <= 100) return { label: "Moderate", level: 1 }
-  if (a <= 150) return { label: "Unhealthy (sensitive)", level: 2 }
-  if (a <= 200) return { label: "Unhealthy", level: 3 }
-  if (a <= 300) return { label: "Very Unhealthy", level: 4 }
-  return { label: "Hazardous", level: 5 }
+  if (a <= 50) return { label: "Хорошо", level: 0 }
+  if (a <= 100) return { label: "Умеренно", level: 1 }
+  if (a <= 150) return { label: "Опасно для чувствительных", level: 2 }
+  if (a <= 200) return { label: "Вредно", level: 3 }
+  if (a <= 300) return { label: "Очень вредно", level: 4 }
+  return { label: "Опасно", level: 5 }
 }
 
 // "2026-08-17T14:00" -> "14:00". Open-Meteo returns local wall-clock times
@@ -313,65 +313,65 @@ function formatClock(hhmm, twelveHour, compact) {
 function conditionLabel(code) {
   var c = parseInt(String(code === undefined || code === null ? "0" : code), 10)
   var map = {
-    0: "Clear sky",
-    1: "Mostly clear",
-    2: "Partly cloudy",
-    3: "Overcast",
-    45: "Fog",
-    48: "Fog",
-    51: "Light drizzle",
-    53: "Drizzle",
-    55: "Heavy drizzle",
-    56: "Freezing drizzle",
-    57: "Freezing drizzle",
-    61: "Light rain",
-    63: "Rain",
-    65: "Heavy rain",
-    66: "Freezing rain",
-    67: "Freezing rain",
-    71: "Light snow",
-    73: "Snow",
-    75: "Heavy snow",
-    77: "Snow grains",
-    80: "Light showers",
-    81: "Showers",
-    82: "Heavy showers",
-    85: "Snow showers",
-    86: "Snow showers",
-    95: "Thunderstorm",
-    96: "Thunderstorm",
-    99: "Thunderstorm"
+    0: "Ясно",
+    1: "Преимущественно ясно",
+    2: "Переменная облачность",
+    3: "Пасмурно",
+    45: "Туман",
+    48: "Туман",
+    51: "Слабая морось",
+    53: "Морось",
+    55: "Сильная морось",
+    56: "Ледяная морось",
+    57: "Ледяная морось",
+    61: "Небольшой дождь",
+    63: "Дождь",
+    65: "Сильный дождь",
+    66: "Ледяной дождь",
+    67: "Ледяной дождь",
+    71: "Небольшой снег",
+    73: "Снег",
+    75: "Сильный снег",
+    77: "Снежные зёрна",
+    80: "Небольшие ливни",
+    81: "Ливни",
+    82: "Сильные ливни",
+    85: "Снежные ливни",
+    86: "Снежные ливни",
+    95: "Гроза",
+    96: "Гроза",
+    99: "Гроза"
   }
-  return map[c] || "Overcast"
+  return map[c] || "Пасмурно"
 }
 
 // Full-word compass label for a wind direction in degrees ("Northwest").
 function windDirectionName(deg) {
   var d = Number(deg)
   if (!isFinite(d) || d < 0 || d > 360) return ""
-  var labels = ["North", "Northeast", "East", "Southeast", "South", "Southwest", "West", "Northwest"]
+  var labels = ["Север", "Северо-восток", "Восток", "Юго-восток", "Юг", "Юго-запад", "Запад", "Северо-запад"]
   return labels[Math.round(d / 45) % 8]
 }
 
 function humidityLabel(h) {
   var v = Number(h)
   if (!isFinite(v)) return ""
-  if (v < 30) return "Dry"
-  if (v < 50) return "Comfortable"
-  if (v < 70) return "Humid"
-  return "Very humid"
+  if (v < 30) return "Сухо"
+  if (v < 50) return "Комфортно"
+  if (v < 70) return "Влажно"
+  return "Очень влажно"
 }
 
 function pressureLabel(p) {
   var v = Number(p)
   if (!isFinite(v)) return ""
-  if (v < 1000) return "Low"
+  if (v < 1000) return "низкое"
   if (v <= 1025) return "Normal"
-  return "High"
+  return "высокое"
 }
 
 // Highest temperature (metric or imperial) across the hourly window, as a
-// display string ("24°") for the "Day Max" header.
+// display string ("24°") for the "Макс. днём" header.
 function hourlyMaxTemp(hourly, useImperial) {
   var max = null
   var list = hourly || []
