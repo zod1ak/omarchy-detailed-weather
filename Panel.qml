@@ -1216,8 +1216,9 @@ Panel {
   }
 
   function dayAbbr(dateString) {
-    // День недели — на языке Omarchy (quickshell по умолчанию думает по-английски).
-    return Model.dayName(dateString, function(date) { return Qt.formatDate(date, "ddd", Qt.locale(Commons.I18n.formatLocale)) })
+    // День недели по-русски: без системных локалей — Quickshell считает по-английски.
+    var days = ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"]
+    return Model.dayName(dateString, function(date) { return days[date.getDay()] })
   }
 
   function bareTempForDay(day, kind) {
