@@ -1202,7 +1202,7 @@ Panel {
   function startGeocode() {
     geocodeActiveQuery = geocodePendingQuery
     geocodeProc.command = Model.curlGet(
-      "https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(geocodeActiveQuery) + "&count=5&language=en&format=json",
+      "https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(geocodeActiveQuery) + "&count=5&language=ru&format=json",
       5, Model.MAX_JSON_BYTES)
     geocodeProc.running = true
   }
@@ -1216,7 +1216,8 @@ Panel {
   }
 
   function dayAbbr(dateString) {
-    return Model.dayName(dateString, function(date) { return Qt.formatDate(date, "ddd") })
+    // День недели — на языке Omarchy (quickshell по умолчанию думает по-английски).
+    return Model.dayName(dateString, function(date) { return Qt.formatDate(date, "ddd", Qt.locale(Commons.I18n.formatLocale)) })
   }
 
   function bareTempForDay(day, kind) {
@@ -2644,7 +2645,7 @@ KeyboardPanel {
             spacing: Style.space(8)
 
             PanelSectionHeader {
-              text: "10-DAY FORECAST"
+              text: "ПРОГНОЗ НА 10 ДНЕЙ"
               foreground: root.bar.foreground
               fontFamily: root.bar.fontFamily
             }

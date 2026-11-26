@@ -258,7 +258,7 @@ function openMeteoCurrentCondition(dailyForecastReport) {
 function windDirectionLabel(deg) {
   var d = Number(deg)
   if (!isFinite(d) || d < 0 || d > 360) return ""
-  var labels = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"]
+  var labels = ["С", "СВ", "В", "ЮВ", "Ю", "ЮЗ", "З", "СЗ"]
   return labels[Math.round(d / 45) % 8]
 }
 
