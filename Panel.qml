@@ -1163,8 +1163,16 @@ Panel {
     var description = temp
     if (root.reportWind) description += (description ? " · " : "") + "Wind " + root.reportWind
     if (root.reportPrecip) description += (description ? " · " : "") + "Precip " + root.reportPrecip
-    if (!description) return
-    if (headline.charAt(0) === "-" || description.charAt(0) === "-") return
+
+    if (!description) {
+      // A click that produces nothing is indistinguishable from a broken
+      // feature; say so instead of returning silently.
+      Quickshell.execDetached(["omarchy-notification-send", "-u", "low", headline,
+        "Нет данных о погоде — источник ещё отвечает или недоступен"])
+      return
+    }
+    // A leading dash is content, not an option: omarchy-notification-send
+    // takes the headline and description positionally, so "-9°C · …" is safe.
     Quickshell.execDetached(["omarchy-notification-send", "-u", "low", headline, description])
   }
 
